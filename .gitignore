@@ -1,21 +1,13 @@
 # Virtual environments
 tutor/
-venv/
-.venv/
+
 
 # AI models
 rag_app/models/
 
-# Python
-__pycache__/
-*.py[cod]
+# 
+
 
 # Environment variables
 rag_app/.env
 
-# Django
-db.sqlite3
-media/
-
-# VS Code
-.vscode/
