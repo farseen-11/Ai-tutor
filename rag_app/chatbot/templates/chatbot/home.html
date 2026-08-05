@@ -1,0 +1,272 @@
+{% load static %}
+
+<!-- templates/chatbot/home.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>AI Tutor Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #eaeaea;
+            margin-bottom: 60px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            letter-spacing: -1px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .book-button {
+            width: 300px;
+            height: 420px;
+            position: relative;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Book spine effect */
+        .book-button::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 40%, rgba(0,0,0,0.1) 100%);
+            border-radius: 4px 0 0 4px;
+            z-index: 3;
+        }
+
+        /* Book cover */
+        .book-cover {
+            flex: 1;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border-radius: 8px 12px 12px 8px;
+            box-shadow: 
+                8px 0 20px rgba(0, 0, 0, 0.4),
+                inset 2px 0 5px rgba(255, 255, 255, 0.1),
+                inset -2px 0 5px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Book pages effect on the right edge */
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 12px;
+            background: repeating-linear-gradient(
+                90deg,
+                #f7fafc 0px,
+                #f7fafc 1px,
+                #e2e8f0 1px,
+                #e2e8f0 3px
+            );
+            border-radius: 0 8px 8px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-button:hover {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .book-button:hover .book-cover {
+            box-shadow: 
+                12px 0 30px rgba(0, 0, 0, 0.5),
+                inset 2px 0 5px rgba(255, 255, 255, 0.15),
+                inset -2px 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .book-image-container {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .book-button:hover .book-image {
+            transform: scale(1.08);
+        }
+
+        .book-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 25px;
+            color: #eaeaea;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Subject-specific cover colors */
+        .book-button:nth-child(1) .book-cover {
+            background: linear-gradient(135deg, #4c51bf 0%, #2c5282 100%);
+        }
+
+        .book-button:nth-child(2) .book-cover {
+            background: linear-gradient(135deg, #38a169 0%, #276749 100%);
+        }
+
+        .book-button:nth-child(3) .book-cover {
+            background: linear-gradient(135deg, #d53f8c 0%, #9b2c5c 100%);
+        }
+
+        /* Book top edge highlight */
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 12px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .book-button {
+                width: 260px;
+                height: 380px;
+            }
+
+            .book-image-container {
+                height: 260px;
+            }
+
+            .book-title {
+                font-size: 1.5rem;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+
+            .button-container {
+                gap: 30px;
+            }
+
+            .book-button {
+                width: 240px;
+                height: 350px;
+            }
+
+            .book-image-container {
+                height: 230px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .book-button {
+                width: 100%;
+                max-width: 280px;
+                height: 360px;
+            }
+
+            .book-image-container {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>AI Tutor Library</h1>
+        <div class="button-container">
+            <!-- PHYSICS BUTTON -->
+            <a href="/chat/" class="book-button">
+                <div class="book-cover">
+                    <div class="book-image-container">
+                        <img src="{% static 'images/physics.png' %}" class="book-image" alt="Physics">
+                    </div>
+                    <div class="book-title">Physics Part 1</div>
+                </div>
+            </a>
+
+            <!-- BIOLOGY BUTTON -->
+            <a href="#" class="book-button">
+                <div class="book-cover">
+                    <div class="book-image-container">
+                        <img src="{% static 'images/biology.png' %}" class="book-image" alt="Biology">
+                    </div>
+                    <div class="book-title">Biology Part 1</div>
+                </div>
+            </a>
+
+            <!-- HISTORY BUTTON -->
+            <a href="#" class="book-button">
+                <div class="book-cover">
+                    <div class="book-image-container">
+                        <img src="{% static 'images/ss.png' %}" class="book-image" alt="Social Science">
+                    </div>
+                    <div class="book-title">Social Science Part 1
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
