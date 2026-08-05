@@ -1,0 +1,8 @@
+langchain
+langchain_qdrant
+langchain_google_genai
+langchain-core
+langchain-community
+sentence-transformers
+pillow
+ipython
