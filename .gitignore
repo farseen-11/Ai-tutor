@@ -11,7 +11,7 @@ __pycache__/
 *.py[cod]
 
 # Environment variables
-.env
+rag_app/.env
 
 # Django
 db.sqlite3
